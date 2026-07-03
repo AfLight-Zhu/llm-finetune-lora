@@ -1,0 +1,41 @@
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+
+# 测试/覆盖率/类型检查
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# 构建产物
+build/
+dist/
+*.egg-info/
+
+# 训练产物（不入库）
+outputs/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.gguf
+wandb/
+runs/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

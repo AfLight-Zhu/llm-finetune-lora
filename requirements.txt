@@ -1,0 +1,14 @@
+# 运行时依赖（离线数据处理与配置；训练库为可选）
+pydantic>=2.5
+pydantic-settings>=2.1
+
+# 开发/测试依赖
+pytest>=8.0
+ruff>=0.5
+mypy>=1.9
+
+# 真实训练时按需安装（dry-run/测试不需要）
+# transformers>=4.40
+# peft>=0.10
+# datasets>=2.18
+# accelerate>=0.29
