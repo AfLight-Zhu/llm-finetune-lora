@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" rx="14" fill="url(#bg)"/>
+  <text x="32" y="46" font-size="22" font-weight="700" fill="#1e293b">llm-finetune-lora · SFT + LoRA 微调流水线</text>
+  <text x="32" y="72" font-size="13" fill="#64748b">示意图（Schematic）— 非真实截图；默认 dry-run 离线可运行</text>
+
+  <!-- 图例 -->
+  <g font-size="12" fill="#475569">
+    <rect x="560" y="34" width="14" height="14" rx="3" fill="#3b82f6"/><text x="580" y="46">输入/请求</text>
+    <rect x="660" y="34" width="14" height="14" rx="3" fill="#22c55e"/><text x="680" y="46">数据/处理</text>
+    <rect x="760" y="34" width="14" height="14" rx="3" fill="#a855f7"/><text x="780" y="46">训练/模型</text>
+  </g>
+
+  <!-- 第一行：数据阶段 -->
+  <rect x="36" y="104" width="176" height="56" rx="10" fill="#3b82f6"/>
+  <text x="124" y="128" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">原始 JSONL</text>
+  <text x="124" y="147" text-anchor="middle" font-size="11" fill="#dbeafe">instruction / input / response</text>
+
+  <rect x="256" y="104" width="176" height="56" rx="10" fill="#22c55e"/>
+  <text x="344" y="128" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">DataCleaner</text>
+  <text x="344" y="147" text-anchor="middle" font-size="11" fill="#dcfce7">去重 · 长度 · 占位符 · 质量分</text>
+
+  <rect x="476" y="104" width="176" height="56" rx="10" fill="#22c55e"/>
+  <text x="564" y="128" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">split_dataset</text>
+  <text x="564" y="147" text-anchor="middle" font-size="11" fill="#dcfce7">train / val / test（固定种子）</text>
+
+  <rect x="696" y="104" width="170" height="56" rx="10" fill="#22c55e"/>
+  <text x="781" y="128" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">指令模板</text>
+  <text x="781" y="147" text-anchor="middle" font-size="11" fill="#dcfce7">alpaca / chatml / simple</text>
+
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M212 132 L250 132"/>
+    <path d="M432 132 L470 132"/>
+    <path d="M652 132 L690 132"/>
+  </g>
+
+  <!-- 第二行：训练与导出 -->
+  <path d="M781 160 L781 194 L210 194 L210 214" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="60" y="218" width="200" height="62" rx="10" fill="#a855f7"/>
+  <text x="160" y="243" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">LoRAConfig 选型</text>
+  <text x="160" y="262" text-anchor="middle" font-size="11" fill="#ede9fe">rank / alpha / target / lr 校验与建议</text>
+
+  <rect x="340" y="218" width="210" height="62" rx="10" fill="#a855f7"/>
+  <text x="445" y="243" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">SFTTrainer</text>
+  <text x="445" y="262" text-anchor="middle" font-size="11" fill="#ede9fe">dry-run 离线 / 真实模式惰性导入</text>
+
+  <rect x="630" y="218" width="210" height="62" rx="10" fill="#a855f7"/>
+  <text x="735" y="243" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">WeightMerger</text>
+  <text x="735" y="262" text-anchor="middle" font-size="11" fill="#ede9fe">合并 LoRA → 导出部署权重</text>
+
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M260 249 L334 249"/>
+    <path d="M550 249 L624 249"/>
+  </g>
+
+  <!-- 循环箭头 -->
+  <path d="M445 280 C 445 320, 260 320, 260 285" stroke="#a855f7" stroke-width="2" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+  <text x="470" y="306" text-anchor="middle" font-size="11" fill="#7e22ce">多轮训练 / 早停建议</text>
+
+  <!-- 第三行：评测与选型 -->
+  <path d="M735 280 L735 338" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="600" y="342" width="240" height="70" rx="10" fill="#f97316"/>
+  <text x="720" y="368" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">Evaluation</text>
+  <text x="720" y="388" text-anchor="middle" font-size="11" fill="#ffedd5">ExactMatch · CharF1 · ROUGE-L 近似</text>
+  <text x="720" y="403" text-anchor="middle" font-size="11" fill="#ffedd5">与基线对比 + loss 曲线诊断</text>
+
+  <rect x="36" y="342" width="500" height="70" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="54" y="368" font-size="13" font-weight="700" fill="#1e3a8a">SelectionAdvisor（RAG vs 微调选型）</text>
+  <text x="54" y="389" font-size="11" fill="#334155">时效性 · 领域术语 · 样本量 · 任务类型 · 延迟/隐私 → 可解释打分与理由</text>
+  <text x="54" y="405" font-size="11" fill="#64748b">规则启发式建议，需结合业务与离线评测验证</text>
+
+  <!-- 底部说明 -->
+  <rect x="36" y="448" width="804" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="474" font-size="12" font-weight="700" fill="#0f172a">关键难点覆盖</text>
+  <text x="54" y="494" font-size="11.5" fill="#334155">① RAG/微调选型 → core/selection.py　② 数据质量 → data/cleaner.py（去重/占位符/质量分/统计）</text>
+  <text x="54" y="512" font-size="11.5" fill="#334155">③ LoRA 超参 → training/lora.py（rank/alpha/lr 建议与防遗忘）　④ 评测 → evaluation/metrics.py</text>
+  <text x="866" y="546" font-size="10" fill="#94a3b8" text-anchor="end">llm-finetune-lora v0.2.0</text>
+</svg>

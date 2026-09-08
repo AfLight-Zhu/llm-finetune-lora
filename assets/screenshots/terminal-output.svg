@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="'Consolas','Menlo','Courier New',monospace">
+  <rect width="880" height="500" rx="12" fill="#0d1117"/>
+  <rect x="0" y="0" width="880" height="34" rx="12" fill="#161b22"/>
+  <circle cx="20" cy="17" r="6" fill="#ff5f56"/>
+  <circle cx="40" cy="17" r="6" fill="#ffbd2e"/>
+  <circle cx="60" cy="17" r="6" fill="#27c93f"/>
+  <text x="340" y="22" font-size="12" fill="#8b949e">示意图（Schematic）— 终端输出示意，非真实截图</text>
+
+  <g font-size="12.5" fill="#c9d1d9">
+    <text x="20" y="64"><tspan fill="#3fb950">$</tspan> python examples/prepare_data.py</text>
+    <text x="20" y="88" fill="#8b949e">原始样本数: 24</text>
+    <text x="20" y="108">清洗后保留: 21（保留率 87.5%）</text>
+    <text x="20" y="128" fill="#79c0ff">丢弃统计: {'duplicate': 1, 'too_short_response': 1, 'placeholder': 1}</text>
+    <text x="20" y="148" fill="#8b949e">切分: train=17 validation=2 test=2</text>
+
+    <text x="20" y="184"><tspan fill="#3fb950">$</tspan> python examples/dry_run_pipeline.py</text>
+    <text x="20" y="208" fill="#d2a8ff">rank=16 target_modules=['q_proj', 'v_proj']</text>
+    <text x="20" y="228">mode=dry-run steps=27 losses[:5]=[2.3266, 2.1182, 1.8968, 1.6716, 1.4708]</text>
+    <text x="20" y="248" fill="#d2a8ff">loss 曲线诊断: {'is_decreasing': True, 'rebounded': False, 'suggestion': 'loss 平稳下降，训练正常'}</text>
+    <text x="20" y="268" fill="#f0883e"># 以上 loss 为示例/demo 数据，未执行真实训练</text>
+    <text x="20" y="288">recommendation=finetune rag=4.2 ft=9.0</text>
+    <text x="20" y="308" fill="#79c0ff">delta: {'exact_match_delta': 0.3333, 'char_f1_delta': 0.1667, 'rouge_l_delta': 0.1667}</text>
+
+    <text x="20" y="346"><tspan fill="#3fb950">$</tspan> python -m pytest -q</text>
+    <text x="20" y="370" fill="#8b949e">.........................................................</text>
+    <text x="20" y="392" fill="#3fb950">57 passed in 0.59s</text>
+    <text x="20" y="424" fill="#484f58"># 全部离线通过；训练库为可选依赖，dry-run 不加载模型</text>
+
+    <text x="20" y="462" fill="#8b949e">$ python scripts/merge_and_export.py</text>
+    <text x="20" y="482" fill="#8b949e">{"dry_run": true, "output_dir": "outputs/demo-run/merged", ...}</text>
+  </g>
+</svg>
