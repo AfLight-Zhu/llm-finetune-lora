@@ -5,13 +5,17 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
-from llm_finetune_lora.config import Settings
-from llm_finetune_lora.data.cleaner import DataCleaner
-from llm_finetune_lora.data.loader import load_jsonl
-from llm_finetune_lora.data.splitter import split_dataset
-from llm_finetune_lora.data.template import build_examples
+# 免安装直接运行：把 src/ 加入模块搜索路径（等价于 pip install -e .）
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from llm_finetune_lora.config import Settings  # noqa: E402
+from llm_finetune_lora.data.cleaner import DataCleaner  # noqa: E402
+from llm_finetune_lora.data.loader import load_jsonl  # noqa: E402
+from llm_finetune_lora.data.splitter import split_dataset  # noqa: E402
+from llm_finetune_lora.data.template import build_examples  # noqa: E402
 
 
 def main() -> None:

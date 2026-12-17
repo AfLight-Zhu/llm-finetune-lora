@@ -5,7 +5,16 @@
 
 from __future__ import annotations
 
-from llm_finetune_lora.evaluation.metrics import compare_with_baseline, evaluate
+import sys
+from pathlib import Path
+
+# 免安装直接运行：把 src/ 加入模块搜索路径（等价于 pip install -e .）
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from llm_finetune_lora.evaluation.metrics import (  # noqa: E402
+    compare_with_baseline,
+    evaluate,
+)
 
 # 示例数据：仅用于演示指标计算口径，不代表任何真实模型效果
 DEMO_BASELINE: list[tuple[str, str]] = [

@@ -7,10 +7,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
+from pathlib import Path
 
-from llm_finetune_lora.config import Settings
-from llm_finetune_lora.errors import MissingOptionalDependencyError
-from llm_finetune_lora.inference.merger import WeightMerger
+# 免安装直接运行：把 src/ 加入模块搜索路径（等价于 pip install -e .）
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from llm_finetune_lora.config import Settings  # noqa: E402
+from llm_finetune_lora.errors import MissingOptionalDependencyError  # noqa: E402
+from llm_finetune_lora.inference.merger import WeightMerger  # noqa: E402
 
 
 def main() -> None:

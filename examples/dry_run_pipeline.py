@@ -5,10 +5,18 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
-from llm_finetune_lora import FineTunePipeline, SelectionInput, Settings
-from llm_finetune_lora.evaluation.metrics import analyze_loss_curve, compare_with_baseline, evaluate
+# 免安装直接运行：把 src/ 加入模块搜索路径（等价于 pip install -e .）
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from llm_finetune_lora import FineTunePipeline, SelectionInput, Settings  # noqa: E402
+from llm_finetune_lora.evaluation.metrics import (  # noqa: E402
+    analyze_loss_curve,
+    compare_with_baseline,
+    evaluate,
+)
 
 
 def main() -> None:
